@@ -121,7 +121,7 @@ header{
   box-shadow:inset 0 2px 3px #ffffff88,0 5px 15px #006d8070;
 }
 
-.logo svg{
+.logo img{\n  width:100%;\n  height:100%;\n  display:block;\n  object-fit:cover;\n  border-radius:inherit;\n}\n\n.logo svg{
   width:46px;
   height:46px;
   filter:drop-shadow(0 2px 3px #00536888);
@@ -625,21 +625,7 @@ function render(){
     <header>
       <div class="brand">
         <span class="logo" aria-label="MANSOOR">
-          <svg viewBox="0 0 64 64" aria-hidden="true"
-               xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="logoMetal" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="48%" stop-color="#bafff1"/>
-                <stop offset="100%" stop-color="#48d8e5"/>
-              </linearGradient>
-            </defs>
-            <path d="M10 47V18L18 13L32 32L46 13L54 18V47L44 52V29L32 45L20 29V52Z"
-                  fill="url(#logoMetal)"/>
-            <path d="M12 51L20 56L32 49L44 56L52 51"
-                  fill="none" stroke="#d9fff7"
-                  stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img src="./mansoor.png" alt="MANSOOR" width="58" height="58">
         </span>
         <div>
           <strong>MANSOOR</strong>
