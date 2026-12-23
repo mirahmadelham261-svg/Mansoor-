@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="ps" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071c16">
+<meta name="theme-color" content="#087e91">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>MANSOOR</title>
 
@@ -11,34 +12,62 @@
 *{box-sizing:border-box}
 
 body{
+  --bg:#063c53;
+  --bg2:#098c9b;
+  --glass:rgba(10,70,90,.94);
+  --glass2:rgba(15,105,121,.94);
+  --line:#74d6dc;
+  --text:#f3fffc;
+  --muted:#c2e9e8;
+  --accent:#a6ffe9;
+  --input:#104f62;
+  --positive:#a0ffd1;
+  --negative:#ffb5ac;
+  --shadow:rgba(0,37,54,.25);
   margin:0;
-  background:#061710;
-  color:#f8f3e5;
+  background:var(--bg);
+  color:var(--text);
   font-family:Tahoma,Arial,sans-serif;
-  line-height:1.6
+  line-height:1.6;
+}
+
+body.light{
+  --bg:#bceeea;
+  --bg2:#77c8d5;
+  --glass:rgba(248,255,253,.96);
+  --glass2:rgba(220,249,247,.96);
+  --line:#78b9c4;
+  --text:#123d4b;
+  --muted:#315d68;
+  --accent:#006b78;
+  --input:#f5fffd;
+  --positive:#087348;
+  --negative:#a12c36;
+  --shadow:rgba(20,91,109,.18);
 }
 
 button,input,select,textarea{font:inherit}
 
 button{
   cursor:pointer;
-  color:inherit;
-  border:1px solid #ac8a40;
-  background:linear-gradient(145deg,#174c37,#082519);
+  color:var(--text);
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,var(--glass2),var(--glass));
   border-radius:16px;
   padding:10px 15px;
-  transition:transform .18s,box-shadow .18s
+  transition:transform .18s,box-shadow .18s;
+  box-shadow:inset 0 1px 2px #ffffff44,0 3px 9px var(--shadow);
 }
 
 button:active{transform:scale(.96)}
-button:hover{box-shadow:0 0 15px #d5ac4544}
+button:hover{box-shadow:0 0 15px #48d8e555}
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible{
-  outline:2px solid #ffe19a;
-  outline-offset:2px
+  outline:2px solid var(--accent);
+  outline-offset:2px;
 }
 
 #app{
@@ -46,18 +75,23 @@ textarea:focus-visible{
   margin:auto;
   min-height:100vh;
   padding:12px 14px 100px;
-  background:radial-gradient(
-    ellipse at 50% 28%,
-    #144c32 0%,#071c16 55%,#04100c 100%
-  )
+  color:var(--text);
+  background:
+    radial-gradient(circle at 8% 12%,#baffed66,transparent 30%),
+    radial-gradient(circle at 92% 38%,#39aad755,transparent 35%),
+    linear-gradient(145deg,var(--bg2),var(--bg));
+  background-attachment:fixed;
 }
 
 header,.panel{
-  border:1px solid #9e803e;
-  border-radius:22px;
-  background:linear-gradient(140deg,#123c2a,#071c16);
-  box-shadow:inset 0 1px 1px #f8d88c55,0 8px 24px #0005;
-  padding:16px
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:linear-gradient(145deg,var(--glass),var(--glass2));
+  box-shadow:inset 0 1px 2px #ffffff66,0 10px 28px var(--shadow);
+  padding:16px;
+  color:var(--text);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 
 header{
@@ -66,95 +100,114 @@ header{
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
-  border-bottom:3px solid #d7ad52
+  border-bottom:2px solid var(--line);
 }
 
-.brand{display:flex;align-items:center;gap:12px}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
 
 .logo{
-  width:54px;
-  height:54px;
+  width:58px;
+  height:58px;
+  flex-shrink:0;
   display:grid;
   place-items:center;
-  border:2px solid #eac76d;
-  border-radius:50%;
-  font:bold 34px Georgia;
-  color:#f4d275;
-  box-shadow:0 0 14px #d7ad5244
+  border-radius:19px;
+  border:1px solid #b4fff1;
+  background:linear-gradient(145deg,#42d9cf,#078da5 55%,#07506c);
+  box-shadow:inset 0 2px 3px #ffffff88,0 5px 15px #006d8070;
+}
+
+.logo svg{
+  width:46px;
+  height:46px;
+  filter:drop-shadow(0 2px 3px #00536888);
 }
 
 .brand strong{
-  font:bold 26px Georgia;
+  font:700 clamp(23px,6vw,32px) Georgia,serif;
   letter-spacing:2px;
-  color:#f5d277;
-  display:block
+  color:var(--accent);
+  display:block;
 }
 
-.muted,small{color:#c5d6c9;font-size:.85rem}
+.muted,small{
+  color:var(--muted);
+  font-size:.85rem;
+}
+
 h1,h2,h3,p{margin:0 0 10px}
-h2{color:#f5d277;font-size:1.25rem}
-.toolbar{display:flex;gap:8px;align-items:center}
+h2{color:var(--accent);font-size:1.25rem}
+.gold{color:var(--accent)}
+
+.toolbar{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
 
 select,input,textarea{
-  border:1px solid #6e896e;
-  background:#0b251b;
-  color:#fff;
-  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--input);
+  color:var(--text);
+  border-radius:12px;
   padding:10px;
-  min-width:0
+  min-width:0;
 }
 
 select{cursor:pointer}
+
 .panel{margin:14px 0}
 
 .balance{
   text-align:center;
-  background:linear-gradient(135deg,#173f2b,#071a13);
-  position:relative
+  background:linear-gradient(135deg,var(--glass2),var(--glass));
+  position:relative;
 }
-
-.gold{color:#f5d277}
 
 .amount{
   font-size:clamp(1.8rem,7vw,3rem);
   font-weight:bold;
-  color:#ffda77;
+  color:var(--accent);
   direction:ltr;
-  unicode-bidi:isolate
+  unicode-bidi:isolate;
 }
 
 .stats{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
-  margin-top:12px
+  margin-top:12px;
 }
 
 .stat{
-  background:#071a13;
-  border:1px solid #355c44;
-  border-radius:14px;
+  background:var(--input);
+  border:1px solid var(--line);
+  border-radius:16px;
   padding:10px;
-  text-align:center
+  text-align:center;
 }
 
-.positive{color:#7ce4a4}
-.negative{color:#ff9c89}
+.positive{color:var(--positive)}
+.negative{color:var(--negative)}
 
 .radial{
   position:relative;
   width:min(100%,480px);
   aspect-ratio:1;
   margin:18px auto;
-  direction:ltr
+  direction:ltr;
 }
 
 .ring{
   position:absolute;
-  inset:14%;
-  border:2px solid #bb9546;
+  inset:8%;
+  border:2px solid var(--line);
   border-radius:50%;
-  box-shadow:0 0 16px #d6a63a55
+  box-shadow:0 0 20px var(--shadow);
 }
 
 .center{
@@ -162,22 +215,23 @@ select{cursor:pointer}
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width:38%;
+  width:37%;
   aspect-ratio:1;
-  border:3px double #f5d277;
+  border:3px double var(--line);
   border-radius:50%;
-  background:radial-gradient(circle,#174d32,#071b13);
+  background:linear-gradient(145deg,var(--glass2),var(--glass));
+  color:var(--text);
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   text-align:center;
-  box-shadow:0 0 18px #e0b54d55;
+  box-shadow:0 0 18px var(--shadow);
   font-size:clamp(10px,2.8vw,15px);
-  direction:rtl
+  direction:rtl;
 }
 
-.center b{color:#f5d277;font-size:1.15em}
+.center b{color:var(--accent);font-size:1.15em}
 
 .orb{
   position:absolute;
@@ -185,21 +239,25 @@ select{cursor:pointer}
   width:23%;
   min-height:15%;
   padding:5px 2px;
-  border-radius:14px;
+  border-radius:16px;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
   font-size:clamp(10px,2.9vw,15px);
   line-height:1.4;
-  border:1px solid #d6b35d;
-  box-shadow:0 3px 10px #0008;
-  background:linear-gradient(150deg,#205c40,#071c16);
-  direction:rtl
+  border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--glass2),var(--glass));
+  direction:rtl;
 }
 
 .orb:active{transform:translate(-50%,-50%) scale(.96)}
-.orb i{font-style:normal;font-size:clamp(18px,5vw,28px);color:#f5d277}
+
+.orb i{
+  font-style:normal;
+  font-size:clamp(18px,5vw,28px);
+  color:var(--accent);
+}
 
 .nav{
   position:fixed;
@@ -211,53 +269,61 @@ select{cursor:pointer}
   justify-content:space-around;
   align-items:center;
   gap:4px;
-  background:#071c16;
-  border-top:2px solid #bd984b;
+  background:var(--glass);
+  border-top:2px solid var(--line);
   padding:8px 5px max(8px,env(safe-area-inset-bottom));
-  z-index:3
+  z-index:3;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  box-shadow:0 -4px 20px var(--shadow);
 }
 
 .nav button{
   border:0;
   background:transparent;
+  color:var(--text);
+  box-shadow:none;
   padding:6px 5px;
   font-size:.78rem;
   display:flex;
   flex-direction:column;
-  align-items:center
+  align-items:center;
 }
 
-.nav b{font-size:22px;color:#f5d277}
+.nav b{font-size:22px;color:var(--accent)}
+
+.primary,.nav .add{
+  background:linear-gradient(145deg,#a8ffe7,#39c9d6);
+  color:#103e4b;
+  border:1px solid #c9fff5;
+  font-weight:bold;
+}
 
 .nav .add{
   border-radius:50%;
   width:48px;
   height:48px;
-  background:#e9bf62;
-  color:#102719;
   font-size:28px;
   padding:0;
   display:grid;
-  place-items:center
+  place-items:center;
 }
 
 .actions{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
-  margin:12px 0
+  margin:12px 0;
 }
 
-.primary{background:#e7bd61;color:#102719;font-weight:bold}
-
 .entry{
-  border-bottom:1px solid #355442;
+  border-bottom:1px solid var(--line);
   padding:12px 0;
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:8px;
-  flex-wrap:wrap
+  flex-wrap:wrap;
 }
 
 .entry button{padding:5px 9px;font-size:.8rem}
@@ -266,41 +332,36 @@ select{cursor:pointer}
   display:flex;
   flex-direction:column;
   gap:4px;
-  margin:10px 0
+  margin:10px 0;
 }
 
 dialog{
   width:min(94%,460px);
-  border:1px solid #c5a35a;
+  border:1px solid var(--line);
   border-radius:20px;
-  background:#102d20;
-  color:#fff;
+  background:var(--input);
+  color:var(--text);
   max-height:90vh;
-  overflow:auto
+  overflow:auto;
+  box-shadow:0 12px 36px var(--shadow);
 }
 
 dialog::backdrop{background:#000a}
 
 .bar{
   height:12px;
-  background:#294335;
+  background:var(--input);
+  border:1px solid var(--line);
   border-radius:8px;
   overflow:hidden;
-  margin:5px 0 12px
+  margin:5px 0 12px;
 }
 
-.bar span{display:block;height:100%;background:#e7bd61}
-
-.light #app{background:#eaf1e9;color:#173525}
-.light .panel,.light header{background:#fff;color:#173525}
-.light h2,.light .gold{color:#806019}
-.light .muted,.light small{color:#48624f}
-.light .stat{background:#e3eee3}
-.light .positive{color:#13763d}
-.light .negative{color:#ad3326}
-.light .center{color:#fff}
-.light .amount{color:#806019}
-.light .logo,.light .brand strong{color:#806019}
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#3bbbd4,#83f5cf);
+}
 
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -311,11 +372,8 @@ dialog::backdrop{background:#000a}
 </head>
 
 <body>
-
 <div id="app">
-  <p style="padding:20px;color:#f5d277">
-    منصور — که صفحه همداسې پاتې وي، دا فایل په براوزر کې خلاص کړئ.
-  </p>
+  <p style="padding:20px">MANSOOR</p>
 </div>
 
 <dialog id="dialog"></dialog>
@@ -430,7 +488,7 @@ let state={
 
 try{
   let old=JSON.parse(localStorage.getItem('mansoor-v1'));
-  if(old && Array.isArray(old.entries)){
+  if(old&&Array.isArray(old.entries)){
     state={...state,...old};
   }
 }catch(e){}
@@ -517,20 +575,16 @@ function dateCal(d,cal){
 
 function totals(cur=state.currency,month=''){
   let i=0,o=0;
-
   for(let e of state.entries){
     if(e.cur!==cur)continue;
-    if(month && !e.date.startsWith(month))continue;
-
+    if(month&&!e.date.startsWith(month))continue;
     if(['income','borrow','receive','sale'].includes(e.type)){
       i+=e.amount;
     }
-
     if(['expense','lend','repay','purchase','familyExpense'].includes(e.type)){
       o+=e.amount;
     }
   }
-
   return {i,o,b:i-o};
 }
 
@@ -570,36 +624,45 @@ function render(){
   $('app').innerHTML=`
     <header>
       <div class="brand">
-        <span class="logo">M</span>
+        <span class="logo" aria-label="MANSOOR">
+          <svg viewBox="0 0 64 64" aria-hidden="true"
+               xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="48%" stop-color="#bafff1"/>
+                <stop offset="100%" stop-color="#48d8e5"/>
+              </linearGradient>
+            </defs>
+            <path d="M10 47V18L18 13L32 32L46 13L54 18V47L44 52V29L32 45L20 29V52Z"
+                  fill="url(#logoMetal)"/>
+            <path d="M12 51L20 56L32 49L44 56L52 51"
+                  fill="none" stroke="#d9fff7"
+                  stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
         <div>
           <strong>MANSOOR</strong>
           <small>${t('sub')}</small>
         </div>
       </div>
       <div class="toolbar">
-        <select aria-label="${t('lang')}"
-          onchange="setLang(this.value)">
+        <select aria-label="${t('lang')}" onchange="setLang(this.value)">
           ${['ps','fa','en'].map((l,i)=>`
             <option value="${l}" ${l===state.lang?'selected':''}>
               ${['پښتو','دری','English'][i]}
             </option>
           `).join('')}
         </select>
-        <button onclick="go('settings')"
-          aria-label="${t('settings')}">⚙</button>
+        <button onclick="go('settings')" aria-label="${t('settings')}">⚙</button>
       </div>
     </header>
-
     <main id="main"></main>
-
     <nav class="nav">
       ${['more','analysis','add','home','income'].map(k=>
         k==='add'
-        ? `<button class="add" aria-label="${t('add')}"
-             onclick="openEntry()">+</button>`
-        : `<button onclick="go('${k}')">
-             <b>${icons[k]}</b>${t(k)}
-           </button>`
+        ? `<button class="add" aria-label="${t('add')}" onclick="openEntry()">+</button>`
+        : `<button onclick="go('${k}')"><b>${icons[k]}</b>${t(k)}</button>`
       ).join('')}
     </nav>
   `;
@@ -642,14 +705,11 @@ function home(m){
     <section class="panel balance">
       <div class="toolbar" style="justify-content:center">
         <span>${t('balance')}</span>
-        <select aria-label="${t('currency')}"
-          onchange="setCur(this.value)">
+        <select aria-label="${t('currency')}" onchange="setCur(this.value)">
           ${opt(currencies,state.currency)}
         </select>
       </div>
-
       <div class="amount">${fmt(v.b)} ${state.currency}</div>
-
       <div class="stats">
         <div class="stat">
           <small>${t('totalIn')}</small>
@@ -661,47 +721,38 @@ function home(m){
         </div>
       </div>
     </section>
-
     <div class="radial">
       <div class="ring"></div>
-
-      <div class="center">
+      <div class="center" style="direction:${state.lang==='en'?'ltr':'rtl'}">
         <b>${t('today')}</b>
         <small>${esc(d.toLocaleDateString(
-          state.lang==='en'?'en-GB':'fa-AF',
-          {weekday:'long'}
+          state.lang==='en'?'en-GB':'fa-AF',{weekday:'long'}
         ))}</small>
         <span>${t('lunar')} ${dateCal(d,'islamic-civil')}</span>
         <span>${t('solar')} ${dateCal(d,'persian')}</span>
         <span>${t('greg')} ${now()}</span>
       </div>
-
       ${sections.map((k,i)=>{
         let ang=(i*36-90)*Math.PI/180;
         return `
           <button class="orb"
-            style="left:${50+42*Math.cos(ang)}%;
-                   top:${50+42*Math.sin(ang)}%"
+            style="left:${50+42*Math.cos(ang)}%;top:${50+42*Math.sin(ang)}%;direction:${state.lang==='en'?'ltr':'rtl'}"
             onclick="go('${k}')">
             <i>${icons[k]}</i>${t(k)}
           </button>`;
       }).join('')}
     </div>
-
     <section class="panel">
       <h2>${t('recent')}</h2>
       ${list(state.entries.slice().sort((a,b)=>
-        b.date.localeCompare(a.date)||
-        b.id.localeCompare(a.id)
+        b.date.localeCompare(a.date)||b.id.localeCompare(a.id)
       ).slice(0,5),false)}
     </section>
   `;
 }
 
 function list(es,actions=true){
-  if(!es.length){
-    return `<p class="muted">${t('empty')}</p>`;
-  }
+  if(!es.length)return `<p class="muted">${t('empty')}</p>`;
 
   return es.map(e=>`
     <div class="entry">
@@ -728,33 +779,27 @@ function entries(m){
   let g=group[page];
   let es=state.entries.filter(e=>g.includes(e.type));
   let cur=es.filter(e=>e.cur===state.currency);
-
   let sum=ty=>cur.filter(e=>e.type===ty)
     .reduce((a,e)=>a+e.amount,0);
 
   m.innerHTML=`
     <section class="panel">
       <h2>${t(page)}</h2>
-
       ${page!=='notes'?`
         <p class="gold">
           ${g.map(k=>t(k)+': '+fmt(sum(k))).join(' · ')}
           ${state.currency}
         </p>`:''}
-
       <div class="actions">
         ${btn('add','openEntry()','primary')}
       </div>
-
       <h3>${t('history')}</h3>
       <input placeholder="${t('desc')}"
         oninput="query=this.value;filterList()"
         value="${esc(query)}">
-
       <div id="entries"></div>
     </section>
   `;
-
   filterList();
 }
 
@@ -763,7 +808,6 @@ function filterList(){
     group[page].includes(e.type)&&
     e.desc.toLowerCase().includes(query.toLowerCase())
   ).sort((a,b)=>b.date.localeCompare(a.date));
-
   $('entries').innerHTML=list(es);
 }
 
@@ -776,26 +820,22 @@ function openEntry(id){
   d.innerHTML=`
     <form id="entryForm">
       <h2>${t(e?'edit':'add')}</h2>
-
       <label class="field">
         ${t('type')}
         <select id="etype" onchange="typeChange()">
           ${opt(allowed,type,true)}
         </select>
       </label>
-
       <label class="field">
         ${t('desc')}
         <textarea id="edesc" required>${esc(e?.desc||'')}</textarea>
       </label>
-
       <div id="money">
         <label class="field">
           ${t('amount')}
           <input id="eamount" type="number" min="0.01"
             step="0.01" value="${e?.amount||''}">
         </label>
-
         <label class="field">
           ${t('currency')}
           <select id="ecur">
@@ -803,24 +843,18 @@ function openEntry(id){
           </select>
         </label>
       </div>
-
       <label class="field">
         ${t('date')}
         <input id="edate" type="date" required
           value="${esc(e?.date||now())}">
       </label>
-
       <label class="field">
         ${t('due')}
-        <input id="edue" type="date"
-          value="${esc(e?.due||'')}">
+        <input id="edue" type="date" value="${esc(e?.due||'')}">
       </label>
-
       <div class="actions">
         <button class="primary" type="submit">${t('save')}</button>
-        <button type="button" onclick="$('dialog').close()">
-          ${t('cancel')}
-        </button>
+        <button type="button" onclick="$('dialog').close()">${t('cancel')}</button>
       </div>
     </form>
   `;
@@ -829,10 +863,8 @@ function openEntry(id){
 
   $('entryForm').onsubmit=ev=>{
     ev.preventDefault();
-
     let typ=$('etype').value;
     let amount=typ==='note'?0:Number($('eamount').value);
-
     if(typ!=='note'&&(!Number.isFinite(amount)||amount<=0))return;
 
     let entry={
@@ -848,7 +880,6 @@ function openEntry(id){
     if(!entry.desc)return;
 
     let before=state.entries;
-
     state.entries=e
       ?before.map(x=>x.id===e.id?entry:x)
       :[...before,entry];
@@ -874,17 +905,14 @@ function typeChange(){
 
 function removeEntry(id){
   if(!confirm(t('confirm')))return;
-
   let old=state.entries;
   state.entries=old.filter(e=>e.id!==id);
-
   if(!save())state.entries=old;
   render();
 }
 
 function calendar(m){
   let d=new Date();
-
   let upcoming=state.entries.filter(e=>
     e.due&&e.due>=now()
   ).sort((a,b)=>a.due.localeCompare(b.due));
@@ -892,7 +920,6 @@ function calendar(m){
   m.innerHTML=`
     <section class="panel">
       <h2>${t('calendar')}</h2>
-
       <div class="stats">
         ${[
           ['greg','gregory'],
@@ -905,33 +932,26 @@ function calendar(m){
           </div>
         `).join('')}
       </div>
-
       <label class="field">
         ${t('date')}
-        <input type="date" value="${now()}"
-          onchange="convertDate(this.value)">
+        <input type="date" value="${now()}" onchange="convertDate(this.value)">
       </label>
-
       <div id="converted"></div>
       <h2>${t('reminders')}</h2>
       ${list(upcoming,false)}
     </section>
   `;
-
   convertDate(now());
 }
 
 function convertDate(s){
   if(!s)return;
   let d=new Date(s+'T12:00:00');
-
   $('converted').innerHTML=[
     ['greg','gregory'],
     ['solar','persian'],
     ['lunar','islamic-civil']
-  ].map(([k,c])=>`
-    <p>${t(k)}: ${dateCal(d,c)}</p>
-  `).join('');
+  ].map(([k,c])=>`<p>${t(k)}: ${dateCal(d,c)}</p>`).join('');
 }
 
 function analysis(m){
@@ -940,9 +960,7 @@ function analysis(m){
 
   for(let i=5;i>=0;i--){
     let dt=new Date(d.getFullYear(),d.getMonth()-i,1);
-    let key=dt.getFullYear()+'-'+
-      String(dt.getMonth()+1).padStart(2,'0');
-
+    let key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');
     months.push([key,totals(state.currency,key)]);
   }
 
@@ -954,7 +972,6 @@ function analysis(m){
     <section class="panel">
       <h2>${t('report')} · ${state.currency}</h2>
       <p class="muted">${t('currencyNote')}</p>
-
       ${months.map(([k,v])=>`
         <div class="entry" style="display:block">
           <b>${k}</b>
@@ -968,21 +985,17 @@ function analysis(m){
           </div>
         </div>
       `).join('')}
-
       <form onsubmit="event.preventDefault();state.budget[state.currency]=Number($('budget').value);save();render()">
         <label class="field">
           ${t('budget')}
-          <input id="budget" type="number" min="0"
-            step=".01" required value="${b}">
+          <input id="budget" type="number" min="0" step=".01" required value="${b}">
         </label>
-        <button>${t('set')}</button>
+        <button class="primary">${t('set')}</button>
       </form>
-
       <p>${t('month')}: ${fmt(used)} / ${fmt(b)}</p>
       <div class="bar">
         <span style="width:${b?Math.min(100,used/b*100):0}%"></span>
       </div>
-
       ${btn('export','csv()')}
     </section>
   `;
@@ -992,7 +1005,6 @@ function settings(m){
   m.innerHTML=`
     <section class="panel">
       <h2>${t('settings')}</h2>
-
       <label class="field">
         ${t('lang')}
         <select onchange="setLang(this.value)">
@@ -1003,14 +1015,12 @@ function settings(m){
           `).join('')}
         </select>
       </label>
-
       <label class="field">
         ${t('currency')}
         <select onchange="setCur(this.value)">
           ${opt(currencies,state.currency)}
         </select>
       </label>
-
       ${[['sound','sound'],['motion','motion'],['light','light']]
         .map(([k,label])=>`
           <label class="entry">
@@ -1019,19 +1029,13 @@ function settings(m){
               onchange="state['${k}']=this.checked;save();render()">
           </label>
         `).join('')}
-
       <div class="actions">
         ${btn('backup','backup()')}
-        <button onclick="document.getElementById('restoreFile').click()">
-          ${t('restore')}
-        </button>
+        <button onclick="document.getElementById('restoreFile').click()">${t('restore')}</button>
         ${btn('clear','clearData()')}
       </div>
-
       <input hidden id="restoreFile" type="file"
-        accept=".json,application/json"
-        onchange="restore(this.files[0])">
-
+        accept=".json,application/json" onchange="restore(this.files[0])">
       ${installPrompt?btn('install','installApp()','primary'):''}
     </section>
   `;
@@ -1047,19 +1051,13 @@ function download(name,content,type){
 }
 
 function backup(){
-  download(
-    'mansoor-backup.json',
-    JSON.stringify(state,null,2),
-    'application/json'
-  );
+  download('mansoor-backup.json',JSON.stringify(state,null,2),'application/json');
 }
 
 async function restore(f){
   if(!f)return;
-
   try{
     let s=JSON.parse(await f.text());
-
     if(!Array.isArray(s.entries)||
       !s.entries.every(e=>
         e&&typeof e.id==='string'&&
@@ -1072,9 +1070,7 @@ async function restore(f){
     )throw Error();
 
     if(!confirm(t('confirm')))return;
-
     let old=state;
-
     state={
       lang:langs[s.lang]?s.lang:'ps',
       currency:currencies.includes(s.currency)?s.currency:'AFN',
@@ -1084,10 +1080,8 @@ async function restore(f){
       budget:s.budget&&typeof s.budget==='object'?s.budget:{},
       entries:s.entries
     };
-
     if(!save())state=old;
     render();
-
   }catch(e){
     alert(t('invalid'));
   }
@@ -1152,6 +1146,5 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
-
 </body>
 </html>
